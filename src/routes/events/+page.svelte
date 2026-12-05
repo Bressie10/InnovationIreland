@@ -22,6 +22,12 @@
 <Join />
 
 <style>
+	:global(body:has(#main .events-head) a:not(.btn)),
+	:global(body:has(#main .events-head) a:not(.btn):is(:hover, :focus-visible)) {
+		text-decoration: none;
+		border-bottom: 0;
+	}
+
 	.events-head { padding-top: clamp(2rem, 4vw, 3.5rem); }
 	h1 { font-size: clamp(3rem, 2rem + 4vw, 5rem); }
 	p { margin: 1rem 0 0; font-size: var(--step-1); }

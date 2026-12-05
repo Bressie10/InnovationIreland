@@ -23,12 +23,6 @@
 						visualisations to identify where future infrastructure investment may be needed
 						across Galway.
 					</p>
-					<blockquote>
-						"Young people did not simply participate in an innovation programme designed for
-						them. They took the initiative to create one, bring peers together from around the
-						country and connect them with founders, mentors, educators and technology
-						professionals."
-					</blockquote>
 				</div>
 
 				<div class="links">
@@ -59,6 +53,12 @@
 					ratio="4 / 3"
 					tape="one"
 				/>
+				<blockquote>
+					"Young people did not simply participate in an innovation programme designed for
+					them. They took the initiative to create one, bring peers together from around the
+					country and connect them with founders, mentors, educators and technology
+					professionals."
+				</blockquote>
 			</div>
 		</div>
 	</div>
@@ -82,14 +82,16 @@
 	}
 
 	blockquote {
-		margin: 1.4rem 0 0;
-		padding-left: 1.1rem;
-		border-left: 3px solid var(--green);
-		font-family: var(--display);
-		font-weight: 700;
-		font-size: clamp(1rem, 0.94rem + 0.35vw, 1.2rem);
-		line-height: 1.4;
-		letter-spacing: -0.01em;
+		margin: 1.5rem 0 0;
+		padding-left: 1rem;
+		border-left: 2px solid var(--green);
+		font-family: var(--body);
+		font-weight: 400;
+		font-style: italic;
+		color: var(--navy-soft);
+		font-size: clamp(1.05rem, 1rem + 0.2vw, 1.2rem);
+		line-height: 1.6;
+		letter-spacing: normal;
 		max-width: var(--measure-copy);
 	}
 
