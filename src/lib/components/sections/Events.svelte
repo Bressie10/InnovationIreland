@@ -37,8 +37,12 @@
 			{#each ongoingEvents as event (event.name)}
 				<li>
 					<div class="event-date">
-						<span class="event-label">When</span>
-						<p>{event.when}</p>
+						{#if event.dateImage}
+							<img class="calendar-image" src={event.dateImage} alt={`${event.when}, circled together on the calendar`} width="1448" height="1086" />
+						{:else}
+							<span class="event-label">When</span>
+							<p>{event.when}</p>
+						{/if}
 					</div>
 					<div class="event-copy">
 						<h3>{event.name}</h3>
@@ -179,7 +183,7 @@
 
 	.ongoing-list > li {
 		display: grid;
-		grid-template-columns: minmax(9rem, 0.65fr) minmax(0, 3fr);
+		grid-template-columns: 13.5rem minmax(0, 1fr);
 		gap: clamp(1.5rem, 4vw, 3.5rem);
 		padding-bottom: 2rem;
 		border-bottom: 1px solid var(--rule);
@@ -190,6 +194,8 @@
 		font-size: 0.8rem;
 		color: var(--green-deep);
 	}
+
+	.calendar-image { width: 13.5rem; max-width: 100%; height: auto; }
 
 	.event-date p {
 		font-family: var(--display);

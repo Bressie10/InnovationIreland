@@ -38,6 +38,7 @@ export type OngoingEvent = {
 	city: string;
 	venue: string;
 	when: string;
+	dateImage?: string;
 	description: string;
 	href?: string;
 	cta?: string;
