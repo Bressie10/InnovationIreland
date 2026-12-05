@@ -137,7 +137,6 @@
 	.event-tabs {
 		display: flex;
 		gap: clamp(1.5rem, 4vw, 3rem);
-		border-bottom: 2px solid var(--rule);
 		margin-bottom: clamp(2rem, 4vw, 3rem);
 	}
 
@@ -161,7 +160,7 @@
 	.event-tabs button[aria-selected='true']::after {
 		content: '';
 		position: absolute;
-		bottom: -2px;
+		bottom: 0;
 		left: 0;
 		right: 0;
 		height: 4px;
@@ -186,7 +185,6 @@
 		grid-template-columns: 13.5rem minmax(0, 1fr);
 		gap: clamp(1.5rem, 4vw, 3.5rem);
 		padding-bottom: 2rem;
-		border-bottom: 1px solid var(--rule);
 	}
 
 	.event-label {
@@ -218,7 +216,6 @@
 	.archive-notes {
 		margin-top: 2.5rem;
 		padding-top: 1.5rem;
-		border-top: 1px solid var(--rule);
 	}
 
 	.archive-notes h3 { font-size: 1.1rem; line-height: 1.3; }

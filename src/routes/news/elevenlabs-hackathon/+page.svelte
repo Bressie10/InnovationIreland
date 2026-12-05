@@ -75,6 +75,8 @@
 </article>
 
 <style>
+	:global(body:has(#main .story) .footer .bottom) { border-top: 0; }
+
 	.story {
 		--story-space: clamp(2rem, 4vw, 3.5rem);
 		max-width: 1160px;
@@ -141,7 +143,6 @@
 	}
 
 	.story-end {
-		border-top: 1px solid var(--rule);
 		margin-top: var(--story-space);
 		padding-top: 1.5rem;
 	}

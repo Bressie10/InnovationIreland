@@ -1,8 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import RoughArrow from './art/RoughArrow.svelte';
 
-	/* "Read our story ->" - a text link, not a button. The arrow nudges on hover. */
+	/* Shared text-link typography. */
 	let {
 		href,
 		color = 'var(--green-deep)',
@@ -27,7 +26,6 @@
 	rel={external ? 'noreferrer' : undefined}
 >
 	<span class="label">{@render children()}</span>
-	<span class="arrow"><RoughArrow dir="right" size={size === 'sm' ? '1.5rem' : '2.1rem'} thickness={2.6} {color} /></span>
 </svelte:element>
 
 <style>
@@ -36,7 +34,6 @@
 		max-width: 100%;
 		min-width: 0;
 		align-items: center;
-		gap: 0.55rem;
 		font-family: var(--display);
 		font-weight: 800;
 		text-transform: uppercase;
@@ -55,18 +52,8 @@
 		padding-bottom: 0;
 	}
 
-	.arrow {
-		display: block;
-		flex-shrink: 0;
-		transition: transform 0.2s ease;
-	}
-
 	.more-link[data-size='sm'] {
 		font-size: 0.85rem;
 	}
 
-	.more-link:hover .arrow,
-	.more-link:focus-visible .arrow {
-		transform: translateX(4px);
-	}
 </style>
