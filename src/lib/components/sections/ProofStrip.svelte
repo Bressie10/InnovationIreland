@@ -64,4 +64,9 @@
 			padding-left: 0;
 		}
 	}
+
+	@media (max-width: 400px) {
+		ul { grid-template-columns: 1fr; }
+		li { border-left: 0; padding-inline: 0; }
+	}
 </style>

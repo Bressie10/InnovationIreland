@@ -1,304 +1,228 @@
 <script lang="ts">
-	import Button from '../Button.svelte';
+	import { page } from '$app/state';
+	import { replaceState } from '$app/navigation';
 	import PhotoSlot from '../PhotoSlot.svelte';
-	import Tape from '../art/Tape.svelte';
-	import StarDoodle from '../art/StarDoodle.svelte';
-	import HandNote from '../art/HandNote.svelte';
-	import RoughUnderline from '../art/RoughUnderline.svelte';
 	import MoreLink from '../MoreLink.svelte';
-	import { upcomingEvents, pastEvents } from '$lib/data/events';
+	import { ongoingEvents, pastEvents } from '$lib/data/events';
 	import { photos } from '$lib/data/photos';
-	import { inView } from '$lib/actions';
 
-	/* preview = homepage: the next event only.
-	   full = /events: the next event, what's after it, and everything before it. */
 	let { variant = 'full' }: { variant?: 'preview' | 'full' } = $props();
+	let active = $state<'ongoing' | 'past'>('ongoing');
+	const tabs = [{ id: 'ongoing', label: 'Ongoing' }, { id: 'past', label: 'Past events' }] as const;
+	const photographedEvents = pastEvents.filter((event) => event.photo);
+	const otherPastEvents = pastEvents.filter((event) => !event.photo);
 
-	const next = upcomingEvents[0];
-	const later = upcomingEvents.slice(1);
+	$effect(() => {
+		if (variant === 'full') active = page.url.hash === '#past' ? 'past' : 'ongoing';
+	});
+
+	function selectTab(tab: 'ongoing' | 'past') {
+		active = tab;
+		replaceState(`${page.url.pathname}${page.url.search}#${tab}`, page.state);
+	}
+
+	function switchTab(event: KeyboardEvent) {
+		const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
+		if (!keys.includes(event.key)) return;
+		event.preventDefault();
+		selectTab(event.key === 'Home' ? 'ongoing' : event.key === 'End' ? 'past' : active === 'ongoing' ? 'past' : 'ongoing');
+		const tablist = (event.currentTarget as HTMLElement).closest('[role="tablist"]');
+		tablist?.querySelector<HTMLButtonElement>(`#events-tab-${active}`)?.focus();
+	}
 </script>
+
+{#snippet ongoing()}
+	{#if ongoingEvents.length}
+		<ul class="ongoing-list">
+			{#each ongoingEvents as event (event.name)}
+				<li>
+					<div class="event-date">
+						<span class="event-label">When</span>
+						<p>{event.when}</p>
+					</div>
+					<div class="event-copy">
+						<h3>{event.name}</h3>
+						<p class="event-venue">{event.venue}, {event.city}</p>
+						<p class="event-description">{event.description}</p>
+						{#if event.href}<MoreLink href={event.href} size="sm">{event.cta ?? 'Find out more'}</MoreLink>{/if}
+					</div>
+				</li>
+			{/each}
+		</ul>
+	{:else}
+		<div class="empty-events">
+			<p>No ongoing events listed.</p>
+		</div>
+	{/if}
+{/snippet}
 
 <section class="section events" id="events">
 	<div class="shell">
 		{#if variant === 'preview'}
 			<div class="section-head">
-				<h2 class="br-wide">Sometimes we put <br />everyone in one room.</h2>
+				<h2>Events</h2>
 			</div>
-		{/if}
-
-		<article class="featured on-navy">
-			<span class="tape-corner"><Tape rotate={-7} width="6.5rem" /></span>
-
-			<header>
-				<p class="mono-label kicker">Next up · {next.name}</p>
-				<h3 class="city">{next.city}</h3>
-			</header>
-
-			<dl class="facts">
-				<div>
-					<dt class="mono-label">Who</dt>
-					<dd>{next.audience}</dd>
-				</div>
-				<div>
-					<dt class="mono-label">Where</dt>
-					<dd>{next.venue}</dd>
-				</div>
-				<div>
-					<dt class="mono-label">When</dt>
-					<dd>
-						{next.when}
-						{#if next.dateNote}
-							<span class="tbd">
-								<HandNote rotate={-4} size="1.15rem" color="#7dd39b">
-									{next.dateNote}
-								</HandNote>
-							</span>
-						{/if}
-					</dd>
-				</div>
-			</dl>
-
-			<p class="feat-copy">{next.description}</p>
-
-			<div class="feat-cta">
-				<Button href={next.href} size="lg" variant="orange">{next.cta}</Button>
-				<span class="star"><StarDoodle color="#7dd39b" size="1.5rem" spin /></span>
-			</div>
-
-			{#if next.pdf}
-				<p class="pdf-link">
-					<MoreLink href={next.pdf} color="#7dd39b" external>{next.pdfLabel ?? 'Download PDF'}</MoreLink>
-				</p>
-			{/if}
-		</article>
-
-		{#if variant === 'preview'}
-			<p class="link">
-				<MoreLink href="/events">All events</MoreLink>
-			</p>
+			<p class="preview-head">Ongoing</p>
+			{@render ongoing()}
+			<p class="link"><MoreLink href="/events">All events</MoreLink></p>
 		{:else}
-			{#if later.length > 0}
-				<div class="also">
-					<h3 class="also-head mono-label">Coming soon</h3>
-					<ul class="also-list">
-						{#each later as ev (ev.name)}
-							<li>
-								<div class="also-info">
-									<span class="also-name">{ev.name}</span>
-									<span class="mono-label also-meta">{ev.city} · {ev.venue}</span>
-								</div>
-								<div class="also-when">
-									<span class="mono-label">{ev.when}</span>
-									{#if ev.dateNote}
-										<span class="mono-label also-note">{ev.dateNote}</span>
-									{/if}
-									{#if ev.pdf}
-										<span class="also-pdf">
-											<MoreLink href={ev.pdf} external>{ev.pdfLabel ?? 'Download PDF'}</MoreLink>
-										</span>
-									{/if}
-								</div>
-							</li>
-						{/each}
-					</ul>
-				</div>
-			{/if}
-			<div class="past">
-				<h2 class="past-head" use:inView>
-					<span class="past-word">
-						Before this
-						<span class="past-line"><RoughUnderline thickness={5} reveal="hover" /></span>
-					</span>
-				</h2>
-
+			<div class="event-tabs" role="tablist" aria-label="Events">
+				{#each tabs as tab (tab.id)}
+					<button
+						type="button"
+						role="tab"
+						id={`events-tab-${tab.id}`}
+						aria-controls={`events-panel-${tab.id}`}
+						aria-selected={active === tab.id}
+						tabindex={active === tab.id ? 0 : -1}
+						onclick={() => selectTab(tab.id)}
+						onkeydown={switchTab}
+					>{tab.label}</button>
+				{/each}
+			</div>
+			<div role="tabpanel" id="events-panel-ongoing" aria-labelledby="events-tab-ongoing" hidden={active !== 'ongoing'} tabindex="0">
+				{@render ongoing()}
+			</div>
+			<div class="past" role="tabpanel" id="events-panel-past" aria-labelledby="events-tab-past" hidden={active !== 'past'} tabindex="0">
 				<ul class="photo-row">
-					{#each pastEvents as ev (ev.photo)}
+					{#each photographedEvents as ev (`${ev.title}-${ev.place}`)}
+						{@const photo = ev.photo ? photos[ev.photo] : undefined}
 						<li>
-							<PhotoSlot
-								src={photos[ev.photo].src}
-								alt={photos[ev.photo].alt}
-								caption={photos[ev.photo].caption}
+							{#if photo}<PhotoSlot
+								src={photo?.src}
+								alt={photo?.alt ?? ev.title}
+								caption={photo?.caption}
 								tilt={ev.tilt}
 								ratio="4 / 3"
+								position={ev.photoPosition ?? 'center'}
 								tape={ev.tilt > 0 ? 'one' : 'none'}
-							/>
-							<p class="meta">
-								<span class="ev-title">{ev.title}</span>
+							/>{/if}
+							<div class="meta">
+								<h3 class="ev-title">{ev.title}</h3>
 								<span class="mono-label">{ev.place}</span>
-							</p>
+							</div>
+							{#if ev.writeup !== undefined}
+								<div class="writeup">
+									<MoreLink href={ev.writeup ?? undefined} size="sm" disabled={!ev.writeup}>
+										Read the full write-up
+									</MoreLink>
+								</div>
+							{/if}
 						</li>
 					{/each}
 				</ul>
+				{#if otherPastEvents.length}
+					<ul class="archive-notes">
+						{#each otherPastEvents as event (`${event.title}-${event.place}`)}
+							<li>
+								<h3>{event.title}</h3>
+								<p>{event.place}</p>
+								{#if event.writeup}<MoreLink href={event.writeup} size="sm">Read the full write-up</MoreLink>{/if}
+							</li>
+						{/each}
+					</ul>
+				{/if}
 			</div>
 		{/if}
 	</div>
 </section>
 
 <style>
-	.featured {
-		position: relative;
-		border: 2.5px solid var(--navy);
-		box-shadow: 10px 11px 0 0 var(--green);
-		padding: clamp(1.6rem, 3.5vw, 2.75rem);
-		display: grid;
-		gap: clamp(1.2rem, 2.2vw, 1.75rem);
-	}
+	.events { padding-top: clamp(1.75rem, 3vw, 2.5rem); }
 
-	.tape-corner {
-		position: absolute;
-		top: -1.2rem;
-		left: clamp(1rem, 6vw, 5rem);
-	}
-
-	.kicker {
-		color: #7dd39b;
-		margin: 0 0 0.8rem;
-	}
-
-	.city {
-		font-size: clamp(3rem, 1.4rem + 7.6vw, 7rem);
-		line-height: 0.9;
-		margin: 0;
-	}
-
-	.facts {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 1.5rem;
-		margin: 0;
-		border-block: 2px solid rgba(247, 241, 228, 0.22);
-		padding-block: 1.3rem;
-	}
-
-	dt {
-		color: #7dd39b;
-		margin-bottom: 0.45rem;
-	}
-
-	dd {
-		margin: 0;
-		font-family: var(--display);
-		font-weight: 800;
-		text-transform: uppercase;
-		font-size: clamp(0.95rem, 0.8rem + 0.6vw, 1.3rem);
-		line-height: 1.1;
-		letter-spacing: -0.01em;
-	}
-
-	.tbd {
-		display: block;
-		margin-top: 0.45rem;
-	}
-
-	.feat-copy {
-		font-size: var(--step-1);
-		line-height: 1.55;
-		max-width: var(--measure-copy);
-	}
-
-	.feat-cta {
+	.event-tabs {
 		display: flex;
-		align-items: center;
-		gap: 1.1rem;
-		flex-wrap: wrap;
-	}
-
-	.star {
-		display: block;
-	}
-
-	.pdf-link {
-		max-width: none;
-	}
-
-	.link {
-		margin-top: clamp(1.5rem, 3vw, 2.25rem);
-	}
-
-	.also {
-		margin-top: clamp(2rem, 4vw, 3rem);
-	}
-
-	.also-head {
-		color: var(--green-deep);
-		margin-bottom: 0.9rem;
-	}
-
-	.also-list li {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: 0.4rem 1.5rem;
-		padding-block: 1rem;
-		border-top: 2px solid var(--rule);
-	}
-
-	.also-list li:last-child {
+		gap: clamp(1.5rem, 4vw, 3rem);
 		border-bottom: 2px solid var(--rule);
+		margin-bottom: clamp(2rem, 4vw, 3rem);
 	}
 
-	.also-info {
-		display: grid;
-		gap: 0.3rem;
-	}
-
-	.also-name {
+	.event-tabs button {
+		position: relative;
+		padding: 0.85rem 0 1rem;
+		border: 0;
+		background: none;
 		font-family: var(--display);
 		font-weight: 800;
+		font-size: clamp(1rem, 0.9rem + 0.4vw, 1.2rem);
 		text-transform: uppercase;
-		letter-spacing: -0.01em;
-		font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.3rem);
+		color: var(--navy);
+		cursor: pointer;
 	}
 
-	.also-meta {
-		color: rgba(16, 31, 48, 0.6);
-	}
-
-	.also-when {
-		text-align: right;
-		display: grid;
-		gap: 0.2rem;
-	}
-
-	.also-note {
+	.event-tabs button[aria-selected='true'] {
 		color: var(--green-deep);
 	}
 
-	.also-pdf {
-		margin-top: 0.15rem;
-		justify-self: end;
-	}
-
-	.past {
-		margin-top: clamp(2.5rem, 5vw, 4rem);
-	}
-
-	.past-head {
-		font-size: var(--step-2);
-		margin-bottom: var(--head-gap);
-	}
-
-	.past-word {
-		position: relative;
-		display: inline-block;
-	}
-
-	.past-line {
+	.event-tabs button[aria-selected='true']::after {
+		content: '';
 		position: absolute;
+		bottom: -2px;
 		left: 0;
-		right: -4%;
-		bottom: -0.14em;
-		display: block;
+		right: 0;
+		height: 4px;
+		background: var(--green);
 	}
 
-	:global([data-inview]) .past-line {
-		--draw: 1;
+	.empty-events { padding-block: 1.5rem; }
+	.empty-events p { margin: 0; }
+
+	.preview-head {
+		font-family: var(--mono);
+		font-size: 0.875rem;
+		color: var(--green-deep);
+		margin-bottom: 1.5rem;
 	}
+
+	.link { margin-top: 1.5rem; }
+	.ongoing-list { display: grid; gap: 2rem; }
+
+	.ongoing-list > li {
+		display: grid;
+		grid-template-columns: minmax(9rem, 0.65fr) minmax(0, 3fr);
+		gap: clamp(1.5rem, 4vw, 3.5rem);
+		padding-bottom: 2rem;
+		border-bottom: 1px solid var(--rule);
+	}
+
+	.event-label {
+		font-family: var(--mono);
+		font-size: 0.8rem;
+		color: var(--green-deep);
+	}
+
+	.event-date p {
+		font-family: var(--display);
+		font-size: 1.25rem;
+		font-weight: 700;
+		line-height: 1.3;
+		margin: 0.5rem 0 0;
+		max-width: 13ch;
+	}
+
+	.event-copy { max-width: 44rem; }
+	.event-copy h3 {
+		font-size: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+		line-height: 1.1;
+		max-width: 30ch;
+		text-wrap: initial;
+	}
+
+	.event-venue { font-size: 1rem; margin-block: 0.6rem 1rem; }
+	.event-description { margin-bottom: 1.25rem; }
+
+	.archive-notes {
+		margin-top: 2.5rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--rule);
+	}
+
+	.archive-notes h3 { font-size: 1.1rem; line-height: 1.3; }
+	.archive-notes p { font-size: 0.875rem; margin-top: 0.4rem; }
 
 	.photo-row {
 		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: clamp(1.2rem, 2.8vw, 2.4rem);
 		align-items: start;
 	}
@@ -313,37 +237,36 @@
 		gap: 0.2rem;
 	}
 
+	.writeup {
+		margin-top: 0.4rem;
+	}
+
 	.ev-title {
 		font-family: var(--display);
 		font-weight: 800;
 		text-transform: uppercase;
-		font-size: 0.95rem;
+		font-size: 1rem;
 		letter-spacing: 0.01em;
 	}
 
 	.meta .mono-label {
-		color: rgba(16, 31, 48, 0.6);
+		font-size: 0.8rem;
+		letter-spacing: 0.04em;
+		color: var(--navy-soft);
 	}
 
 	@media (max-width: 900px) {
-		.facts {
-			grid-template-columns: 1fr;
-			gap: 1.1rem;
-		}
+		.photo-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	}
 
-		.photo-row {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
+	@media (max-width: 700px) {
+		.ongoing-list > li { grid-template-columns: 1fr; gap: 1rem; }
+		.event-date { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.75rem; }
+		.event-date p { max-width: none; margin: 0; font-size: 1rem; }
 	}
 
 	@media (max-width: 520px) {
-		.photo-row {
-			grid-template-columns: 1fr;
-			gap: 2.2rem;
-		}
-
-		.photo-row li:nth-child(even) {
-			margin-top: 0;
-		}
+		.photo-row { grid-template-columns: 1fr; gap: 2.2rem; }
+		.photo-row li:nth-child(even) { margin-top: 0; }
 	}
 </style>

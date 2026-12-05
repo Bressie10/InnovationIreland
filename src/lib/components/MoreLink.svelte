@@ -7,24 +7,32 @@
 		href,
 		color = 'var(--green-deep)',
 		external = false,
+		size = 'md',
+		disabled = false,
 		children
-	}: { href: string; color?: string; external?: boolean; children: Snippet } = $props();
+	}: { href?: string; color?: string; external?: boolean; size?: 'sm' | 'md'; disabled?: boolean; children: Snippet } = $props();
 </script>
 
-<a
+<svelte:element
+	this={disabled ? 'span' : 'a'}
 	class="more-link"
-	{href}
+	data-size={size}
+	href={disabled ? undefined : href}
+	role={disabled ? 'link' : undefined}
+	aria-disabled={disabled || undefined}
 	style:--ink={color}
 	target={external ? '_blank' : undefined}
 	rel={external ? 'noreferrer' : undefined}
 >
-	<span>{@render children()}</span>
-	<span class="arrow"><RoughArrow dir="right" size="2.1rem" thickness={2.6} {color} /></span>
-</a>
+	<span class="label">{@render children()}</span>
+	<span class="arrow"><RoughArrow dir="right" size={size === 'sm' ? '1.5rem' : '2.1rem'} thickness={2.6} {color} /></span>
+</svelte:element>
 
 <style>
 	.more-link {
 		display: inline-flex;
+		max-width: 100%;
+		min-width: 0;
 		align-items: center;
 		gap: 0.55rem;
 		font-family: var(--display);
@@ -38,12 +46,20 @@
 		padding-bottom: 0.15rem;
 	}
 
+	.label { min-width: 0; }
+
 	.arrow {
 		display: block;
+		flex-shrink: 0;
 		transition: transform 0.2s ease;
 	}
 
-	.more-link:hover .arrow {
+	.more-link[data-size='sm'] {
+		font-size: 0.85rem;
+	}
+
+	.more-link:hover .arrow,
+	.more-link:focus-visible .arrow {
 		transform: translateX(4px);
 	}
 </style>

@@ -12,6 +12,7 @@
 		caption = undefined,
 		tilt = -1.5,
 		ratio = '4 / 3',
+		position = 'center',
 		tape = 'none',
 		width = undefined
 	}: {
@@ -21,6 +22,7 @@
 		caption?: string;
 		tilt?: number;
 		ratio?: string;
+		position?: string;
 		tape?: 'none' | 'one' | 'two';
 		width?: string;
 	} = $props();
@@ -36,7 +38,7 @@
 
 	<div class="paper">
 		{#if src}
-			<img {src} {alt} loading="lazy" />
+			<img {src} {alt} loading="lazy" style:object-position={position} />
 		{:else if slotLabel === 'empty'}
 			<div class="empty">
 				<StarDoodle color="var(--rule-strong)" size="1.9rem" />

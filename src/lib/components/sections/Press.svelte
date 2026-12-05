@@ -8,7 +8,7 @@
 	<div class="shell">
 		<div class="grid">
 			<div class="copy-col">
-				<h2 class="br-wide">80+ students. <br />One weekend. Real city problems.</h2>
+				<h2>FutureHack, Galway</h2>
 
 				<div class="copy">
 					<p>
@@ -35,16 +35,17 @@
 					<MoreLink
 						href="https://www.thinkbusiness.ie/articles/futurehack-galway-student-hackathon-young-innovators-city-challenges/"
 						external
+						size="sm"
 					>
 						Read the full write-up
 					</MoreLink>
-					<MoreLink
+					<a class="credit"
 						href="https://www.universityofgalway.ie/Ideaslab"
-						color="var(--orange)"
-						external
+						target="_blank"
+						rel="noreferrer"
 					>
 						IdeasLab at University of Galway
-					</MoreLink>
+					</a>
 				</div>
 			</div>
 
@@ -97,6 +98,8 @@
 		gap: 1.1rem 1.6rem;
 		margin-top: clamp(1.5rem, 3vw, 2.25rem);
 	}
+
+	.credit { font-size: 0.9rem; color: var(--green-deep); }
 
 	.photo {
 		max-width: 22rem;

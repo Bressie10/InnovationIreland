@@ -94,6 +94,8 @@
 		align-items: start;
 	}
 
+	.copy { min-width: 0; }
+
 	.lede {
 		font-size: clamp(1.05rem, 0.98rem + 0.5vw, 1.4rem);
 		max-width: 40ch;

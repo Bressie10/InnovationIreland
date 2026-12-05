@@ -50,6 +50,8 @@
 		position: relative;
 		overflow: hidden;
 		display: inline-flex;
+		max-width: 100%;
+		min-width: 0;
 		align-items: center;
 		justify-content: center;
 		font-family: var(--display);
@@ -73,8 +75,9 @@
 
 	.label {
 		position: relative;
+		min-width: 0;
 		padding-inline: calc(var(--chunk) + 0.7em);
-		white-space: nowrap;
+		white-space: normal;
 	}
 
 	/* the second copy of the text: pinned exactly over the first, in the

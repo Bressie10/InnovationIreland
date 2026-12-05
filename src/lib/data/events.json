@@ -1,42 +1,31 @@
 {
-	"upcomingEvents": [
+	"upcomingEvents": [],
+	"ongoingEvents": [
 		{
-			"name": "Innovation Galway Club Evening",
+			"name": "Innovation Ireland × Hack Club Hackathon",
 			"city": "Galway",
 			"venue": "PorterShed",
-			"audience": "Secondary school students",
-			"when": "Friday 9 October, 3-6pm",
-			"dateNote": "",
-			"description": "Come build something. Bring a project you're already working on, start something completely new, find people to build with, or just come along and see what everyone else is making. There'll be workshops on pitching and demos throughout the evening, and experienced builders around if you need guidance. You don't need loads of experience, a team or even an idea before you arrive.",
-			"cta": "I want to be there",
-			"href": "https://luma.com/00n003fj"
-		},
-		{
-			"name": "ElevenLabs Hackathon",
-			"city": "TBC",
-			"venue": "Venue TBC",
-			"audience": "Details TBC",
-			"when": "21 November",
-			"dateNote": "More details soon",
-			"description": "A hackathon we're running with ElevenLabs. We're still pulling the details together, check back soon.",
-			"cta": "Keep me posted",
-			"href": "/communities"
-		},
-		{
-			"name": "Innovation Ireland Hackathon",
-			"city": "Dublin",
-			"venue": "Dogpatch Labs",
-			"audience": "150-200 young builders",
-			"when": "Early December",
-			"dateNote": "Date TBD",
-			"description": "One room. Everyone who builds something in Ireland, in the same place, for a weekend. Bring an idea or find one when you get there.",
-			"cta": "I want to be there",
-			"href": "/communities",
-			"pdf": "/docs/dublin-hackathon-sponsorship-pack.pdf",
-			"pdfLabel": "Sponsorship pack (PDF)"
+			"when": "5 & 6 December 2026",
+			"description": "A free overnight hackathon for ages 13 to 18, run as part of Expedition. No experience needed.",
+			"href": "https://expedition.hackclub.com/ireland",
+			"cta": "Details & sign-up"
 		}
 	],
 	"pastEvents": [
+		{
+			"title": "ElevenLabs Hackathon",
+			"place": "21 November",
+			"photo": "elevenlabsHackathon",
+			"writeup": "/news/elevenlabs-hackathon",
+			"tilt": -1.5
+		},
+		{
+			"title": "Innovation Galway Club Evening",
+			"place": "PorterShed, Galway · 9 October",
+			"photo": "galwayClubEvening",
+			"photoPosition": "center top",
+			"tilt": -1
+		},
 		{ "title": "FutureHack", "place": "Hackathon", "photo": "futurehackGroup", "tilt": -1.5 },
 		{ "title": "FutureHack", "place": "Judging", "photo": "futurehackJudges", "tilt": 1.2 },
 		{ "title": "Opening day", "place": "Talk", "photo": "openingDayTalk", "tilt": -0.8 },

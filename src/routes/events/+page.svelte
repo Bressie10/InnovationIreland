@@ -1,5 +1,4 @@
 <script lang="ts">
-	import PageHead from '$lib/components/PageHead.svelte';
 	import Events from '$lib/components/sections/Events.svelte';
 	import Press from '$lib/components/sections/Press.svelte';
 	import Join from '$lib/components/sections/Join.svelte';
@@ -13,15 +12,17 @@
 	/>
 </svelte:head>
 
-<PageHead
-	eyebrow="Events"
-	lede="Hackathons, workshops and build days. Everyone who's been quietly making things in their own town, in the same building for a weekend."
->
-	{#snippet title()}
-		Sometimes we put <br />everyone in one room.
-	{/snippet}
-</PageHead>
+<header class="events-head shell">
+	<h1>Events</h1>
+	<p>Hackathons, workshops and build days across Ireland.</p>
+</header>
 
 <Events />
 <Press />
 <Join />
+
+<style>
+	.events-head { padding-top: clamp(2rem, 4vw, 3.5rem); }
+	h1 { font-size: clamp(3rem, 2rem + 4vw, 5rem); }
+	p { margin: 1rem 0 0; font-size: var(--step-1); }
+</style>

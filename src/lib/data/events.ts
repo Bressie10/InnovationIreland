@@ -24,13 +24,30 @@ export type UpcomingEvent = {
 export type PastEvent = {
 	title: string;
 	place: string;
-	photo: keyof typeof photos;
+	/** Omit until a photograph from this event is available. */
+	photo?: keyof typeof photos;
+	/** Focal point for cropping an event photo into its landscape frame. */
+	photoPosition?: string;
+	/** URL when published; null shows an inactive write-up link; omit to hide. */
+	writeup?: string | null;
 	tilt: number;
 };
 
-/* Soonest first - this drives which one gets the big featured card. */
+export type OngoingEvent = {
+	name: string;
+	city: string;
+	venue: string;
+	when: string;
+	description: string;
+	href?: string;
+	cta?: string;
+};
+
+export const ongoingEvents: OngoingEvent[] = raw.ongoingEvents;
+
+/* Upcoming entries remain available to the event editor. */
 export const upcomingEvents: UpcomingEvent[] = raw.upcomingEvents;
 
-/* Real photographs from events we've actually run. `photo` must match a key
+/* Events we've actually run. When supplied, `photo` must match a key
    in src/lib/data/photos.ts. */
 export const pastEvents: PastEvent[] = raw.pastEvents as PastEvent[];
