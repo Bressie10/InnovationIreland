@@ -36,6 +36,7 @@
 						href="https://www.thinkbusiness.ie/articles/futurehack-galway-student-hackathon-young-innovators-city-challenges/"
 						external
 						size="sm"
+						underline={false}
 					>
 						Read the full write-up
 					</MoreLink>

@@ -44,7 +44,7 @@
 						<h3>{event.name}</h3>
 						<p class="event-venue">{event.venue}, {event.city}</p>
 						<p class="event-description">{event.description}</p>
-						{#if event.href}<MoreLink href={event.href} size="sm">{event.cta ?? 'Find out more'}</MoreLink>{/if}
+						{#if event.href}<MoreLink href={event.href} size="sm" underline={false}>{event.cta ?? 'Find out more'}</MoreLink>{/if}
 					</div>
 				</li>
 			{/each}
@@ -64,7 +64,7 @@
 			</div>
 			<p class="preview-head">Ongoing</p>
 			{@render ongoing()}
-			<p class="link"><MoreLink href="/events">All events</MoreLink></p>
+			<p class="link"><MoreLink href="/events" underline={false}>All events</MoreLink></p>
 		{:else}
 			<div class="event-tabs" role="tablist" aria-label="Events">
 				{#each tabs as tab (tab.id)}
@@ -103,7 +103,7 @@
 							</div>
 							{#if ev.writeup !== undefined}
 								<div class="writeup">
-									<MoreLink href={ev.writeup ?? undefined} size="sm" disabled={!ev.writeup}>
+									<MoreLink href={ev.writeup ?? undefined} size="sm" disabled={!ev.writeup} underline={false}>
 										Read the full write-up
 									</MoreLink>
 								</div>
@@ -117,7 +117,7 @@
 							<li>
 								<h3>{event.title}</h3>
 								<p>{event.place}</p>
-								{#if event.writeup}<MoreLink href={event.writeup} size="sm">Read the full write-up</MoreLink>{/if}
+								{#if event.writeup}<MoreLink href={event.writeup} size="sm" underline={false}>Read the full write-up</MoreLink>{/if}
 							</li>
 						{/each}
 					</ul>

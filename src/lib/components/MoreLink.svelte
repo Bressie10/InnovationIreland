@@ -9,14 +9,16 @@
 		external = false,
 		size = 'md',
 		disabled = false,
+		underline = true,
 		children
-	}: { href?: string; color?: string; external?: boolean; size?: 'sm' | 'md'; disabled?: boolean; children: Snippet } = $props();
+	}: { href?: string; color?: string; external?: boolean; size?: 'sm' | 'md'; disabled?: boolean; underline?: boolean; children: Snippet } = $props();
 </script>
 
 <svelte:element
 	this={disabled ? 'span' : 'a'}
 	class="more-link"
 	data-size={size}
+	data-underline={underline}
 	href={disabled ? undefined : href}
 	role={disabled ? 'link' : undefined}
 	aria-disabled={disabled || undefined}
@@ -47,6 +49,11 @@
 	}
 
 	.label { min-width: 0; }
+
+	.more-link[data-underline='false'] {
+		border-bottom: 0;
+		padding-bottom: 0;
+	}
 
 	.arrow {
 		display: block;
