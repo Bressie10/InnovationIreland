@@ -2,6 +2,7 @@
 	import { page } from '$app/state';
 	import { replaceState } from '$app/navigation';
 	import PhotoSlot from '../PhotoSlot.svelte';
+	import EventCalendar from '../EventCalendar.svelte';
 	import MoreLink from '../MoreLink.svelte';
 	import { ongoingEvents, pastEvents } from '$lib/data/events';
 	import { photos } from '$lib/data/photos';
@@ -37,8 +38,8 @@
 			{#each ongoingEvents as event (event.name)}
 				<li>
 					<div class="event-date">
-						{#if event.dateImage}
-							<img class="calendar-image" src={event.dateImage} alt={`${event.when}, circled together on the calendar`} width="1448" height="1086" />
+						{#if event.calendar}
+							<EventCalendar {...event.calendar} label={event.when} />
 						{:else}
 							<span class="event-label">When</span>
 							<p>{event.when}</p>
@@ -194,8 +195,6 @@
 		font-size: 0.8rem;
 		color: var(--green-deep);
 	}
-
-	.calendar-image { width: 13.5rem; max-width: 100%; height: auto; }
 
 	.event-date p {
 		font-family: var(--display);

@@ -38,7 +38,8 @@ export type OngoingEvent = {
 	city: string;
 	venue: string;
 	when: string;
-	dateImage?: string;
+	/** Read-only month display highlighting the event dates. */
+	calendar?: { year: number; month: number; days: number[] };
 	description: string;
 	href?: string;
 	cta?: string;
