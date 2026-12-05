@@ -30,7 +30,7 @@
 			west of Ireland as they experiment and build.
 		</p>
 		<div class="story-photo">
-			<PhotoSlot src={photo.src} alt={photo.alt} caption={photo.caption} tilt={-0.6} tape="one" ratio="4 / 3" />
+			<PhotoSlot src={photo.src} alt={photo.alt} tilt={-0.6} tape="one" ratio="4 / 3" />
 		</div>
 	</div>
 

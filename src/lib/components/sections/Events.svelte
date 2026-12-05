@@ -96,7 +96,6 @@
 							{#if photo}<PhotoSlot
 								src={photo?.src}
 								alt={photo?.alt ?? ev.title}
-								caption={photo?.caption}
 								tilt={ev.tilt}
 								ratio="4 / 3"
 								position={ev.photoPosition ?? 'center'}

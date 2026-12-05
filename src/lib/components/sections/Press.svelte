@@ -48,7 +48,6 @@
 				<PhotoSlot
 					src={photos.futurehackGroup.src}
 					alt={photos.futurehackGroup.alt}
-					caption={photos.futurehackGroup.caption}
 					tilt={-1.6}
 					ratio="4 / 3"
 					tape="one"
